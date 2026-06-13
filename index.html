@@ -1,0 +1,595 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кулинария у Саши | Домашняя выпечка в Байкенте</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e67e22;
+            --primary-hover: #d35400;
+            --dark-brown: #3e2723;
+            --light-beige: #fffdf9;
+            --accent-gold: #f39c12;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --card-shadow: 0 15px 35px rgba(230, 126, 34, 0.08);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light-beige);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* Премиальная Шапка (Glassmorphism) */
+        header {
+            background: rgba(255, 253, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(230, 126, 34, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 25px;
+        }
+
+        .logo {
+            font-family: 'Comfortaa', cursive;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-brown);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 15px;
+            position: relative;
+            transition: var(--transition);
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Главный экран (Hero) */
+        .hero {
+            padding: 180px 0 100px 0;
+            background: radial-gradient(circle at top right, rgba(254, 243, 199, 0.6) 0%, rgba(255, 253, 249, 1) 70%);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Декоративные размытые круги на фоне */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(230, 126, 34, 0.04);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--dark-brown);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #576574;
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+            font-weight: 400;
+        }
+
+        /* Современные интерактивные кнопки */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 38px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #25d366 0%, #1ebd58 100%);
+            color: white;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark-brown);
+            border: 2px solid rgba(62, 39, 35, 0.12);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Секция Меню */
+        .menu-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 38px;
+            color: var(--dark-brown);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        /* Карточки премиум-дизайна */
+        .menu-item {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(230, 126, 34, 0.03);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--primary));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(230, 126, 34, 0.15);
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-icon-wrapper {
+            width: 90px;
+            height: 90px;
+            background: #fffbeb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin: 0 auto 25px auto;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover .menu-icon-wrapper {
+            background: var(--primary);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .menu-item h3 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 24px;
+            color: var(--dark-brown);
+            margin-bottom: 12px;
+        }
+
+        .menu-item p {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(230, 126, 34, 0.08);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Преимущества */
+        .features {
+            background: linear-gradient(135deg, #fffbc8 0%, #fff3d1 100%);
+            background: #fdf6e2;
+            padding: 80px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-box {
+            padding: 20px;
+        }
+
+        .feature-box .f-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .feature-box h4 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 20px;
+            color: var(--dark-brown);
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: #6d564f;
+            font-size: 15px;
+        }
+
+        /* Контакты */
+        .contacts {
+            padding: 100px 0;
+            background-color: var(--light-beige);
+        }
+
+        .contacts-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(230, 126, 34, 0.05);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+        }
+
+        .contact-info-side {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info-side h3 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 28px;
+            color: var(--dark-brown);
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-row .icon {
+            font-size: 22px;
+            margin-top: 3px;
+        }
+
+        .info-row p {
+            font-size: 16px;
+            color: #475569;
+        }
+
+        .info-row strong {
+            color: var(--dark-brown);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .phone-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .phone-number:hover {
+            color: var(--primary-hover);
+        }
+
+        .contact-action-side {
+            background: linear-gradient(135deg, var(--dark-brown) 0%, #261411 100%);
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .contact-action-side h4 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .contact-action-side p {
+            color: #d7ccc8;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Подвал сайта */
+        footer {
+            background-color: var(--dark-brown);
+            color: #a1887f;
+            text-align: center;
+            padding: 35px 0;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .header-container { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero { padding: 140px 0 70px 0; }
+            .hero h1 { font-size: 34px; }
+            .hero p { font-size: 16px; }
+            .section-title h2 { font-size: 30px; }
+            .contacts-card { grid-template-columns: 1fr; }
+            .contact-info-side { padding: 35px 25px; }
+            .contact-action-side { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Кулинария<span>у Саши</span></a>
+            <nav class="nav-links">
+                <a href="#menu">Наше Меню</a>
+                <a href="#about">Почему мы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Горячая выпечка<br>прямо <span>из печи!</span></h1>
+            <p>Выпекаем настоящую сочную самсу и нежный домашний хлеб каждый день в Илийском районе. Попробуйте вкус традиций ручной работы!</p>
+            <div class="btn-group">
+                <a href="https://wa.me/77715638019?text=Здравствуйте!%20Хочу%20сделать%20заказ%20выпечки." target="_blank" class="btn btn-primary">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="vertical-align: middle;"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.907h.004c4.368 0 7.926-3.558 7.93-7.93a7.897 7.897 0 0 0-2.327-5.645ZM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592Zm3.69-4.98c-.202-.101-1.194-.588-1.378-.654-.184-.066-.317-.101-.45.101-.132.202-.513.654-.629.782-.117.128-.234.144-.436.042-.202-.101-.85-.313-1.619-.997-.598-.534-.998-1.194-1.116-1.396-.118-.202-.012-.31.089-.41.09-.091.202-.234.302-.351.1-.117.135-.198.202-.333.067-.135.034-.251-.017-.352-.052-.102-.45-1.083-.615-1.486-.16-.391-.32-.338-.437-.344-.114-.007-.245-.007-.376-.007a.721.721 0 0 0-.523.245c-.18.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.194-.488 1.362-1.058.167-.57.167-1.058.117-1.159-.05-.101-.18-.162-.383-.263Z"/></svg>
+                    Быстрый заказ
+                </a>
+                <a href="https://www.instagram.com/samsahouse_/" target="_blank" class="btn btn-secondary">Наш Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Меню -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-title">
+                <p>Выбирайте лучшее</p>
+                <h2>Фирменное Меню</h2>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-icon-wrapper">??</div>
+                    <h3>Сочная Самса</h3>
+                    <p>Хрустящее и невероятно нежное слоеное тесто, обилие отборного рубленого мяса с ароматным луком и секретными восточными специями.</p>
+                    <span class="badge">Всегда горячая</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon-wrapper">??</div>
+                    <h3>Домашний Хлеб</h3>
+                    <p>Традиционный пышный хлеб с золотистой хрустящей корочкой и воздушным мякишем. Выпекается исключительно перед отдачей.</p>
+                    <span class="badge">Свежий замес</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon-wrapper">?</div>
+                    <h3>Большие заказы</h3>
+                    <p>С удовольствием приготовим большие партии свежей выпечки для ваших семейных праздников, тоев, мероприятий и дружеских встреч.</p>
+                    <span class="badge">По предзаказу</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="about" class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <span class="f-icon">??</span>
+                    <h4>Прямо из печи</h4>
+                    <p>Мы не продаем остывшую выпечку. Всё попадает к вам в руки пышащим жаром.</p>
+                </div>
+                <div class="feature-box">
+                    <span class="f-icon">??</span>
+                    <h4>100% Натурально</h4>
+                    <p>Используем только качественное мясо, отборную муку и никаких искусственных добавок.</p>
+                </div>
+                <div class="feature-box">
+                    <span class="f-icon">?????</span>
+                    <h4>Сделано с душой</h4>
+                    <p>Каждая самса лепится вручную по проверенным домашним рецептам.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок Контактов -->
+    <section id="contacts" class="contacts">
+        <div class="container">
+            <div class="contacts-card">
+                <div class="contact-info-side">
+                    <h3>Контакты</h3>
+                    <div class="info-row">
+                        <span class="icon">??</span>
+                        <p>
+                            <strong>Адрес производства:</strong>
+                            Алматинская область, Илийский Район,<br>Село Чапаево (Байкент)
+                        </p>
+                    </div>
+                    <div class="info-row">
+                        <span class="icon">??</span>
+                        <p>
+                            <strong>Номер для звонков:</strong>
+                            <a href="tel:+77715638019" class="phone-number">8 771 563 8019</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="contact-action-side">
+                    <h4>Заказывайте заранее!</h4>
+                    <p>Напишите нам в WhatsApp количество и удобное время, и мы испечем всё специально к вашему приходу.</p>
+                    <a href="https://wa.me/77715638019?text=Здравствуйте!%20Я%20из%20Байкента,%20хочу%20сделать%20заказ." target="_blank" class="btn btn-primary" style="background: white; color: #1ebd58; box-shadow: 0 10px 20px rgba(0,0,0,0.15);">
+                        Написать в WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Кулинария у Саши (@samsahouse_). Домашняя выпечка в Илийском районе.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
